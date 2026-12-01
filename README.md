@@ -60,6 +60,16 @@ Sixty-nine tailored applications, twenty first interviews, and one signed contra
   </a>
 </p>
 
+## Standalone OpenAI migration
+
+A standalone Python/OpenAI runtime is being added incrementally. It now covers
+profile import, job discovery/ranking, application tracking and drafting, interview
+prep, sync, reporting and backup workflows; several still need user data, credentials,
+or live validation. See [OpenAI setup](docs/OPENAI_SETUP.md), the
+[migration checklist](docs/OPENAI_MIGRATION_PLAN.md), and the
+[feature inventory](docs/FEATURE_INVENTORY.md), and [recovery/security notes](docs/RECOVERY_SECURITY.md).
+The original workflow below remains available.
+
 ## What this is
 
 A structured workflow that turns Claude Code into a full-stack job application assistant. Six commands carry you from an empty profile to a tracked result:

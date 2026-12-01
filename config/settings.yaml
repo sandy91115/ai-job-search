@@ -1,0 +1,10 @@
+# Non-secret defaults. Environment variables override these settings.
+# Candidate facts and workflow methodology remain in the canonical .claude/ files.
+data_dir: .jobsearch
+database_url: null
+# Employer board tokens, taken from their public Greenhouse careers URLs.
+greenhouse_boards: [nexla]
+openai_model: null
+openai_timeout_seconds: 30
+openai_max_retries: 2
+log_level: WARNING

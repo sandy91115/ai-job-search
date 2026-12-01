@@ -4,6 +4,20 @@ framework_version: 1.4.10
 
 # CV Templates and Tailoring Guide
 
+<!-- BEGIN ACTIVE-TEMPLATE (managed by /add-template - do not edit by hand) -->
+> **Active template override: `single-column`**
+>
+> A custom template takes precedence over conflicting stock guidance.
+>
+> - **Template skeleton:** `templates/cv/single-column/template.tex`
+> - **Manifest:** `templates/cv/single-column/TEMPLATE.md`
+> - **Source extension:** `.tex`
+> - **Compile command:** `pdflatex -interaction=nonstopmode -halt-on-error <file>.tex`
+> - **Fonts:** Latin Modern Sans (system font - installed by MiKTeX's `lmodern` package)
+> - **Page limit:** exactly 1 page(s)
+> - **Output file:** `cv/main_<company>_<role>.tex`
+<!-- END ACTIVE-TEMPLATE -->
+
 <!-- SETUP: Profile statements and section ordering are personalized by running /setup -->
 
 ## Template: LaTeX moderncv (Banking Style)

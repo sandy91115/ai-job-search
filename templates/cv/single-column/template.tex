@@ -1,0 +1,90 @@
+% Profile-agnostic single-column CV skeleton based on a supplied PDF layout.
+% Replace placeholders only with reviewed candidate facts before use.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{titlesec}
+
+\definecolor{heading}{HTML}{111111}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\pagestyle{empty}
+\titleformat{\section}{\large\bfseries\color{heading}}{}{0pt}{\MakeUppercase}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+\newcommand{\role}[4]{%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} & \textbf{#2} \\
+    \textit{#3} & \textit{#4}
+  \end{tabularx}\par\vspace{-3pt}
+}
+\newcommand{\cvbullet}[1]{%
+  \par\noindent\hangindent=1.35em\hangafter=1%
+  \hspace*{1.35em}\makebox[0pt][r]{\textbullet\hspace{0.5em}}#1\par
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries [YOUR NAME]}\\[-1pt]
+  [TARGET ROLE] \;|\; [CITY, COUNTRY]\\[2pt]
+  [PHONE] \;|\; \href{mailto:[EMAIL]}{[EMAIL]} \;|\;
+  \href{[LINKEDIN URL]}{LinkedIn} \;|\; \href{[PORTFOLIO URL]}{Portfolio}
+\end{center}
+\vspace{-5pt}\hrule\vspace{3pt}
+
+\section*{Summary}
+[A concise, evidence-based 3--4 line summary tailored to the target role. State
+experience level, relevant domain, strongest technologies, and the kind of
+systems delivered. Include a measurable result only when supported by evidence.]
+
+\section*{Education}
+\role{[INSTITUTION]}{[START DATE -- END DATE]}{[DEGREE AND FIELD]}{[CITY]}
+
+\section*{Experience}
+\role{[COMPANY]}{[START DATE -- PRESENT]}{[JOB TITLE]}{[CITY]}
+\cvbullet{[Action and scope, with a truthful measurable result where available.]}
+\cvbullet{[Relevant system, technology, or responsibility and its outcome.]}
+\cvbullet{[A second role-specific achievement supported by candidate evidence.]}
+
+\role{[PREVIOUS COMPANY]}{[START DATE -- END DATE]}{[JOB TITLE]}{[CITY]}
+\cvbullet{[Achievement or responsibility with concrete evidence.]}
+\cvbullet{[Achievement or responsibility with concrete evidence.]}
+
+\role{[EARLIER COMPANY]}{[START DATE -- END DATE]}{[JOB TITLE]}{[CITY]}
+\cvbullet{[A role-specific contribution and its verified result.]}
+\cvbullet{[A second relevant contribution, tool, or responsibility.]}
+
+\section*{Projects}
+\textbf{[PROJECT NAME]} \hfill \textbf{[YEAR]}\\
+\textit{[TECHNOLOGIES]}\\[-2pt]
+\cvbullet{[What the project does, your contribution, and the result.]}
+\cvbullet{[Relevant implementation detail or measured outcome.]}
+
+\textbf{[SECOND PROJECT NAME]} \hfill \textbf{[YEAR]}\\
+\textit{[TECHNOLOGIES]}\\[-2pt]
+\cvbullet{[Project scope and your contribution, stated accurately.]}
+\cvbullet{[Relevant implementation detail or verified result.]}
+
+\section*{Technical Skills}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+  Languages & [LANGUAGES] \\
+  Backend & [FRAMEWORKS AND PLATFORMS] \\
+  Databases & [DATABASES AND DATA TOOLS] \\
+  System design & [ARCHITECTURE, SCALING, AND DESIGN METHODS] \\
+  APIs & [API, INTEGRATION, AND TESTING TOOLS] \\
+  DevOps & [VERSION CONTROL, CI/CD, AND OPERATING SYSTEMS]
+\end{tabularx}
+
+\section*{Achievements \& Certifications}
+\cvbullet{[Award, certification, or verified achievement; include date/context.]}
+\cvbullet{[Another relevant, verifiable achievement; include date/context.]}
+
+\end{document}

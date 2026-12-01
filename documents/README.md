@@ -163,7 +163,7 @@ applications/
 ```markdown
 # Outcome: <Company> — <Role>
 
-**Status:** in_progress | hired | offer_declined | rejected | no_response | interview_only
+**Status:** in_progress | hired | offer_declined | rejected | no_response | interview_only | withdrawn
 
 **Date resolved:** YYYY-MM-DD
 

@@ -6,6 +6,7 @@ rejection rate, wrapped in load() so the view (tools/html_report.py) can
 render it. The view must not recompute these figures differently.
 """
 import collections
+import contextlib
 import csv
 import datetime
 import glob
@@ -84,13 +85,20 @@ def timeline(sent, today):
     return "year", [(datetime.date(y, 1, 1), sum(d.year == y for d in days)) for y in range(first.year, last.year + 1)]
 
 
-def load(root="."):
+def load(root=".", tracker=None):
     path = os.path.join(root, "job_search_tracker.csv")
-    if not os.path.isfile(path):
+    if tracker is None and not os.path.isfile(path):
         sys.exit(f"{path} not found - /apply creates it with the first application")
+    source = "the jobsearch database" if tracker is not None else "job_search_tracker.csv"
+    if tracker is not None:
+        path = "Tracker input"
     try:
         # utf-8-sig: Excel's "CSV UTF-8" save starts with a BOM that would land in the first header
-        with open(path, newline="", encoding="utf-8-sig") as fh:
+        stream = (
+            contextlib.nullcontext(tracker) if tracker is not None
+            else open(path, newline="", encoding="utf-8-sig")
+        )
+        with stream as fh:
             reader = csv.DictReader(fh)
             # read the header while the file is open (an empty file has none), case-insensitively
             header = [h.strip().lower() for h in (reader.fieldnames or [])]
@@ -158,7 +166,7 @@ def load(root="."):
     rate = f"{rej/final*100:.0f}%" if final else "n/a"
     prog = f"{fun[1][1]/fun[0][1]*100:.0f}%" if fun[0][1] else "n/a"
     return {
-        "today": today, "rows": rows, "sent": sent, "counts": cnt, "sector": sector, "channel": channel,
+        "today": today, "source": source, "rows": rows, "sent": sent, "counts": cnt, "sector": sector, "channel": channel,
         "timeline": timeline(sent, datetime.date.fromisoformat(today)), "funnel": fun, "rejected": rej, "final": final, "rejection_rate": rate,
         "progress_rate": prog, "unknown": unknown, "archives": arch,
     }

@@ -121,3 +121,21 @@ company_research/*.json
 
 # Brainstorm mockups (superpowers visual companion) - never ship
 .superpowers/
+
+# Standalone Python runtime: private state and build/test artifacts.
+.jobsearch/
+data/
+output/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.egg-info/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# The example is intentionally empty and contains no credentials.
+!.env.example
