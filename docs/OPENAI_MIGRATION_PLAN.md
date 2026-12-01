@@ -259,9 +259,9 @@ tool/environment-dependent coverage is not claimed as passed.
 - [x] The wheel installation smoke check covers package discovery and migrations
   through revision `0009_openai_usage` from the installed wheel.
 - [x] Add the manual GitHub Release workflow for Python wheel/source assets. It
-  restricts publishing to upstream master, checks the manifest version, and
-  requires successful legacy and Python foundation CI for the exact source
-  commit. Workflow execution and publication remain pending an authorized
-  upstream GitHub run.
+  restricts publishing to the personal repository's main branch, checks the
+  manifest version, and requires successful legacy and Python foundation CI
+  for the exact source commit. Workflow execution and publication remain
+  pending a successful GitHub Actions run and release dispatch.
 - [ ] Remote CI and release publication remain pending. Live portal, Gmail, and
   Notion verification still require permitted access or configured credentials.

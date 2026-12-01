@@ -2,7 +2,7 @@ name: OpenAI Python foundation
 
 on:
   push:
-    branches: [master, openai-migration]
+    branches: [master, main, openai-migration]
   pull_request:
   workflow_dispatch:
 

@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   release:
-    if: github.repository == 'ai-job-search-dev/ai-job-search' && github.ref == 'refs/heads/master'
+    if: github.repository == 'sandy91115/ai-job-search' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
-          ref: master
+          ref: main
           fetch-depth: 0
           persist-credentials: false
 
@@ -39,7 +39,7 @@ jobs:
           python -m build
           python scripts/verify_wheel.py
 
-      - name: Check package version and master CI
+      - name: Check package version and main CI
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
@@ -70,9 +70,9 @@ jobs:
             exit 1
           fi
           for workflow in ci.yml openai-foundation.yml; do
-            ci=$(gh run list -w "$workflow" -b master -c "$head" -L 1 --json conclusion -q '.[0].conclusion')
+            ci=$(gh run list -w "$workflow" -b main -c "$head" -L 1 --json conclusion -q '.[0].conclusion')
             if [ "$ci" != success ]; then
-              echo "::error::$workflow on master at $head is '${ci:-missing or not finished}'."
+              echo "::error::$workflow on main at $head is '${ci:-missing or not finished}'."
               exit 1
             fi
           done
