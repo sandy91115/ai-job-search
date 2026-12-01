@@ -116,7 +116,7 @@ those employer boards. See the [Greenhouse Job Board API](https://docs.greenhous
 .\.venv\Scripts\jobsearch.exe jobs sources
 .\.venv\Scripts\jobsearch.exe jobs search "Python" --location "Bengaluru" --posted-after 2026-08-01 --limit 5
 .\.venv\Scripts\jobsearch.exe jobs detail nexla 4727753005 --save
-.\.venv\Scripts\jobsearch.exe jobs rank --focus "Python" --limit 5 --top 3
+.\.venv\Scripts\jobsearch.exe jobs rank "Python" --limit 5 --top 3
 ```
 
 The detail example uses a specific posting ID. Use a current ID from a

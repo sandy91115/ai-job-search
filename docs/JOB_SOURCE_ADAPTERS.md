@@ -52,8 +52,9 @@ them, and jobsearch jobs runs to review isolated failures. When no adapter is
 installed, export results to UTF-8 JSON and import them with
 jobsearch jobs import <file> --portal <name> --source cli|websearch. The runtime
 does not execute arbitrary commands or interpret portal skill Markdown as shell
-instructions. Once records include `posting_text`, run `jobsearch jobs rank`; use
-`--focus`, `--limit`, `--top`, and `--all` to control the run. Scoring uses the
+instructions. Once records include `posting_text`, run `jobsearch jobs rank`; pass
+an optional focus string as its first argument and use `--limit`, `--top`, and
+`--all` to control the run. Scoring uses the
 approved profile, canonical evaluation rubric, and posting text after the integrity
 guard. A cache entry is reused only while all of its source fingerprints and versions
 still match.
